@@ -30,13 +30,13 @@ Any missing/unknown condition => it passes through untouched. This preserves fre
 
 ## Build and install
 
-The **Build LockscreenAlarmBugfix iOS 17 RootHide DEB** GitHub Actions workflow produces a RootHide `iphoneos-arm64e` package. Download its **LockscreenAlarmBugfix-iOS17-RootHide-DEB** artifact, unzip and install `LockscreenAlarmBugfix_0.3.0_iphoneos-arm64e.deb` using your RootHide-compatible package manager. Ensure RootHide's SpringBoard tweak injection is enabled, then respring.
+The **Build LockscreenAlarmBugfix iOS 17 RootHide DEB** GitHub Actions workflow produces a RootHide `iphoneos-arm64e` package. Download the DEB directly from [GitHub Releases](https://github.com/ysoojin/LockscreenAlarmBugfix/releases/latest), or download its **LockscreenAlarmBugfix-iOS17-RootHide-DEB** artifact and unzip it. Install `LockscreenAlarmBugfix_0.3.1_iphoneos-arm64e.deb` using your RootHide-compatible package manager. Ensure RootHide's SpringBoard tweak injection is enabled, then respring.
 
 Build from source with RootHide Theos:
 
 ```sh
 make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide
-mv packages/org.alarmapp.unlockreplayguard_0.3.0_iphoneos-arm64e.deb packages/LockscreenAlarmBugfix_0.3.0_iphoneos-arm64e.deb
+mv packages/org.alarmapp.unlockreplayguard_0.3.1_iphoneos-arm64e.deb packages/LockscreenAlarmBugfix_0.3.1_iphoneos-arm64e.deb
 ```
 
 ## Test
@@ -56,7 +56,7 @@ log show --last 15m --style compact \
   --predicate 'process == "SpringBoard" AND eventMessage CONTAINS "UnlockReplayGuard"'
 ```
 
-Expected markers: `v0.3.0 loaded`, `dispatcher` or `bannerDestination`, and `DROP` only for an old matching alarm while fully unlocked. If these markers never appear, SpringBoard injection may not be active or the alternate notification path needs investigation.
+Expected markers: `v0.3.1 loaded`, `dispatcher` or `bannerDestination`, and `DROP` only for an old matching alarm while fully unlocked. If these markers never appear, SpringBoard injection may not be active or the alternate notification path needs investigation.
 
 ## Disable and rollback
 

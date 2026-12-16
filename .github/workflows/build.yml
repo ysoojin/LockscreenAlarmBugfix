@@ -48,7 +48,7 @@ jobs:
           path: packages/*.deb
           if-no-files-found: error
       - name: Publish versioned GitHub Release with DEB
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}

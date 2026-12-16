@@ -1,6 +1,6 @@
 Package: org.alarmapp.unlockreplayguard
 Name: LockscreenAlarmBugfix
-Version: 0.3.0
+Version: 0.3.1
 Architecture: iphoneos-arm64e
 Description: Experimental prevention of delayed hourly-alarm banners and replayed sound after unlock. Target app only; default enabled.
 Maintainer: Local test

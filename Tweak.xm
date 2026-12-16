@@ -140,7 +140,7 @@ static BOOL URShouldDrop(id request, NSString *stage) {
             dispatcherReady = YES;
         }
 
-        NSLog(@"[UnlockReplayGuard] v0.3.0 loaded iOS=%@ "
+        NSLog(@"[UnlockReplayGuard] v0.3.1 loaded iOS=%@ "
               @"bannerHook=%d dispatcherHook=%d",
               version, bannerReady, dispatcherReady);
     }
