@@ -3,11 +3,11 @@ ARCHS := arm64 arm64e
 THEOS_PACKAGE_SCHEME := roothide
 
 INSTALL_TARGET_PROCESSES = SpringBoard
-TWEAK_NAME = UnlockReplayGuard
+TWEAK_NAME = LockscreenAlarmBugfix
 
-UnlockReplayGuard_FILES = Tweak.xm
-UnlockReplayGuard_CFLAGS = -fobjc-arc
-UnlockReplayGuard_FRAMEWORKS = Foundation UIKit
+LockscreenAlarmBugfix_FILES = Tweak.xm
+LockscreenAlarmBugfix_CFLAGS = -fobjc-arc
+LockscreenAlarmBugfix_FRAMEWORKS = Foundation UIKit
 
 include $(THEOS)/makefiles/common.mk
 include $(THEOS_MAKE_PATH)/tweak.mk

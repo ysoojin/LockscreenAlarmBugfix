@@ -1,4 +1,4 @@
-name: Build iOS 17 RootHide DEB
+name: Build LockscreenAlarmBugfix iOS 17 RootHide DEB
 on:
   push:
     branches: [main]
@@ -31,9 +31,20 @@ jobs:
             test "$(dpkg-deb --field "$deb" Architecture)" = "iphoneos-arm64e"
             dpkg-deb --contents "$deb" | head -40
           done
+      - name: Rename DEB for distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="$(sed -n 's/^Version: //p' control | head -1)"
+          PACKAGE="$(sed -n 's/^Package: //p' control | head -1)"
+          test -n "$VERSION" && test -n "$PACKAGE"
+          DEB="packages/${PACKAGE}_${VERSION}_iphoneos-arm64e.deb"
+          test -f "$DEB"
+          test "$(dpkg-deb --field "$DEB" Name)" = "LockscreenAlarmBugfix"
+          mv "$DEB" "packages/LockscreenAlarmBugfix_${VERSION}_iphoneos-arm64e.deb"
       - uses: actions/upload-artifact@v4
         with:
-          name: AlarmBugfix-iOS17-RootHide-DEB
+          name: LockscreenAlarmBugfix-iOS17-RootHide-DEB
           path: packages/*.deb
           if-no-files-found: error
       - name: Publish versioned GitHub Release with DEB
@@ -47,7 +58,7 @@ jobs:
           PACKAGE="$(sed -n 's/^Package: //p' control | head -1)"
           test -n "$VERSION" && test -n "$PACKAGE"
           TAG="v$VERSION"
-          DEB="packages/${PACKAGE}_${VERSION}_iphoneos-arm64e.deb"
+          DEB="packages/LockscreenAlarmBugfix_${VERSION}_iphoneos-arm64e.deb"
           test -f "$DEB"
           test "$(dpkg-deb --field "$DEB" Version)" = "$VERSION"
           test "$(dpkg-deb --field "$DEB" Architecture)" = "iphoneos-arm64e"
@@ -58,6 +69,6 @@ jobs:
           gh release create "$TAG" "$DEB" \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
-            --title "UnlockReplayGuard $TAG · iOS 17.0 RootHide" \
+            --title "LockscreenAlarmBugfix $TAG · iOS 17.0 RootHide" \
             --notes-file RELEASE_NOTES.md \
             --latest
