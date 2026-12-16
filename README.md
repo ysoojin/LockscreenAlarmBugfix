@@ -1,4 +1,4 @@
-# 17.0-AlarmBugfix / UnlockReplayGuard v0.3.0
+# UnlockReplayGuard (iOS 17 RootHide)
 
 **Experimental RootHide tweak for exactly iOS 17.0.** This is **not yet a verified solution**.
 
